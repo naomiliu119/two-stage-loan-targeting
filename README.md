@@ -1,6 +1,6 @@
 # Two-stage loan targeting
 
-Code for my paper *A Two-Stage Model for Personalizing Offers: Evidence from a Consumer Credit Field Experiment*
+Code for my paper *When Does Two-Stage Modeling Improve Personalized Targeting? Evidence from a Consumer Credit Field Experiment*
 
 A loan offer works in two steps: a customer applies, and then decides whether to borrow. What the lender cares about is loans, not applications, so this model predicts both steps and uses them to pick the offer letter for each customer. I evaluate it the way you'd check any targeting model: each stage on its own, then the recommendations as a whole.
 
@@ -49,9 +49,10 @@ python -m scripts.describe_models     # coefficients, SHAP attribution, overfitt
 python -m scripts.targeting_metrics   # AUC/KS by stage, uplift deciles, Qini
 python -m scripts.heterogeneity       # effect of the letter by customer group
 python -m scripts.stage_deciles       # decile tables and rank-order tests for each stage
+python -m scripts.plot_results       # result figures (AUC, contributions, rank order, policy value, group effects)
 python -m scripts.plot_deciles        # decile figure
 python -m scripts.plot_diagrams       # funnel and model diagrams
-python -m scripts.plot_appendix       # tuning and calibration figures for the appendix
+python -m scripts.plot_appendix       # extra tuning and calibration figures (not in the paper)
 ```
 
 Tests:
