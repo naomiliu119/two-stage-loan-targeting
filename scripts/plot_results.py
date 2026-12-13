@@ -27,7 +27,7 @@ INK, MUTED, GRID = "#1d1d1f", "#5f5f66", "#e4e4e8"
 BLUE, ORANGE, GREY = "#2a78d6", "#eb6834", "#8a8a93"
 plt.rcParams.update({"font.family": "STIXGeneral", "mathtext.fontset": "stix",
                      "axes.edgecolor": GRID, "xtick.color": MUTED, "ytick.color": MUTED})
-FS, FS_SMALL = 10, 9
+FS, FS_SMALL = 11.5, 10.5   # sized to stay readable when the figure is placed about 5.5 inches wide
 
 
 def tidy(ax, grid="x"):
@@ -107,10 +107,10 @@ def rank_order():
     ax.set_yticks(y, [f"{lab}, {m}" for _, lab, m in rows])
     ax.axvline(0, color=MUTED, linewidth=0.9, linestyle=(0, (4, 3)))
     ax.set_xlim(-0.75, 1.08)
-    ax.set_xlabel("Spearman rank correlation, predicted vs. realized decile values", fontsize=FS, color=INK)
+    ax.set_xlabel("Spearman rank correlation", fontsize=FS, color=INK)
     ax.scatter([], [], s=40, color=INK, label="Test set, with 95% interval")
     ax.scatter([], [], s=34, facecolor="white", edgecolor=MUTED, linewidth=1.1, label="Training set")
-    ax.legend(frameon=False, fontsize=FS_SMALL, loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2, borderaxespad=0.2)
+    ax.legend(frameon=False, fontsize=FS_SMALL, loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=2, borderaxespad=0.2)
     tidy(ax)
     fig.tight_layout()
     fig.savefig(OUT / "stage_rank_order.png", facecolor="white"); plt.close(fig)
@@ -182,7 +182,7 @@ def heterogeneity():
     ax.text(overall, y + 0.75, "all letters: 14.8", fontsize=FS_SMALL, color=INK, va="center", ha="center",
             bbox=dict(facecolor="white", edgecolor="none", pad=1.5))
     ax.set_xlim(-45, 105); ax.set_ylim(y + 0.3, 0.7)
-    ax.set_xlabel("Effect of the one-example letter (loans per 1,000 letters, with 95% interval)", fontsize=FS, color=INK)
+    ax.set_xlabel("Effect of the one-example letter (loans per 1,000 letters)", fontsize=FS, color=INK)
     tidy(ax)
     fig.tight_layout()
     fig.savefig(OUT / "heterogeneity_groups.png", facecolor="white"); plt.close(fig)
