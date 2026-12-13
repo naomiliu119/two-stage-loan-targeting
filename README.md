@@ -4,7 +4,7 @@ Code for my paper *When Does Two-Stage Modeling Improve Personalized Targeting? 
 
 **Paper:** [PDF](paper/two-stage-targeting.pdf)
 
-A loan offer works in two steps: a customer applies, and then decides whether to borrow. What the lender cares about is loans, not applications, so this model predicts both steps and uses them to pick the offer letter for each customer. I evaluate it the way you'd check any targeting model: each stage on its own, then the recommendations as a whole.
+A loan offer works in two steps: a customer applies and then, once approved, decides whether to borrow. What the lender cares about is loans, not applications, so this model predicts both steps and uses them to pick the offer letter for each customer. I evaluate it the way you'd check any targeting model: each stage on its own, then the recommendations as a whole.
 
 The data come from a randomized field experiment by Bertrand et al. (2010), in which a South African lender mailed loan offers to former customers. Some letters showed one example loan and others showed four. The question here is which letter to send each customer.
 
